@@ -7,6 +7,7 @@
     <link rel="icon" href="https://tftactics.gg/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/fonts/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
 
 </head>
 <body>
@@ -18,7 +19,7 @@
                 <li><a href="#band">Band</a></li>
                 <li><a href="#tour">Tour</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a href="">
+                <li><a href="#">
                     More
                     <i class=" nav-arrow-down ti-angle-down"></i>
                 </a>
@@ -34,6 +35,10 @@
             <!-- Begin: Search Button-->
             <div class="search-btn">
             <i class="search-icon ti-search"></i>
+            </div>
+            
+            <div id="mobile-menu" class="mobile-menu-btn">
+                <i class="menu-icon ti-menu"></i>
             </div>
             <!-- End: Search Button-->
 
@@ -245,5 +250,31 @@
         })
     </script>
     
+    <script>
+        var header = document.getElementById('header');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var headerHeight = header.clientHeight;
+
+        // Dong/mo menu mobile
+        mobileMenu.onclick = function() {
+            var isClosed = header.clientHeight === headerHeight;
+            if (isClosed) {
+                header.style.height = 'auto';
+            } else {
+                header.style.height = null;
+
+            }
+        }
+
+        // Tu dong dong khi chon menu
+        var menuItems = document.querySelectorAll('#nav li a[href*="#"]');
+        for (var i = 0; i < menuItems.length; i++) {
+            var menuItem = menuItems[i];
+
+             menuItem.onclick = function() {
+                header.style.height = null;
+             }
+        }
+    </script>
 </body>
 </html>

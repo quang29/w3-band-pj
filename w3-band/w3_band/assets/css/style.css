@@ -96,10 +96,8 @@ html {
     height: 46px;
     background-color: #000;
     z-index: 1;
+    overflow: hidden;
     
-
- 
-
 }
 
 #nav{
@@ -161,36 +159,37 @@ html {
     font-size: 14px;
 }
 
+#header .mobile-menu-btn,
 #header .search-btn {
     padding: 0 21px;
     float: right;
-   
-    
 }
 
 #header .search-btn:hover {
     background-color: #f44336;
     cursor: pointer;
-
 }
 
+#header .mobile-menu-btn:hover {
+    background-color: #ccc;
+}
+
+#header .mobile-menu-btn:hover .menu-icon {
+    color: #000;
+}
+
+#header .menu-icon,
 #header .search-icon {
     color: #fff;
     font-size: 20px;
     line-height: 46px;
 }
 
-
-
-
-
-
-
 #slider{
     position: relative;
     margin-top: 46px;
     padding-top: 50%;
-    background: url('/w3_band/assets/img/slider/slider1.jpeg') top center / cover no-repeat;
+    background: url('/assets/img/slider/slider1.jpeg') top center / cover no-repeat;
 } 
 
 #slider .text-content {
@@ -220,8 +219,11 @@ html {
 #content .content-section {
     padding: 64px 0 112px;
     width: 800px;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
 #content .section-heading {
